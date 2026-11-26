@@ -3,10 +3,12 @@ package bistro.reservations.service;
 import bistro.reservations.events.ReservationConfirmated;
 import bistro.reservations.events.ReservationCreated;
 import bistro.reservations.events.ReservationRejected;
+import bistro.reservations.history.ReservationStateChanged;
 import bistro.reservations.model.*;
 import bistro.reservations.repository.ReservationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -24,6 +26,8 @@ public class CreateReservationService {
     private final ReservationRepository reservations;
     //Herramienta de spring para enviar a kafka
     private final KafkaTemplate<String, Object>  kafkaTemplate;
+    private final ApplicationEventPublisher publisher;
+    private final ApplicationEventPublisher applicationEventPublisher;
 
     @Transactional
     public void confirm(UUID reservationId, Long tableId, String tableNumber) {
@@ -31,6 +35,8 @@ public class CreateReservationService {
                 .orElseThrow(()-> new IllegalArgumentException(
                         "Reserva no encontrada: "+ reservationId
                 ));
+        ReservationStatus previousStatus=reservation.getStatus();
+
         reservation.setStatus(ReservationStatus.CONFIRMED);
         reservation.setAssignedTableId(tableId);
         reservations.save(reservation);
@@ -45,6 +51,12 @@ public class CreateReservationService {
 
         kafkaTemplate.send("reservation-confirmed", String.valueOf(reservation.getId()), confirmated);
 
+        applicationEventPublisher.publishEvent(new ReservationStateChanged(
+                reservation.getId(),
+                previousStatus,
+                reservation.getStatus(),
+                LocalDateTime.now()
+        ));
 
     }
 
@@ -65,6 +77,13 @@ public class CreateReservationService {
         );
         //Enviar el evento al tópico y con el key que corresponde
         kafkaTemplate.send("reservation-created",String.valueOf(saved.getId()),event);
+
+        applicationEventPublisher.publishEvent(new ReservationStateChanged(
+            saved.getId(),
+null,
+            ReservationStatus.PENDING,
+            LocalDateTime.now()
+        ));
         return saved;
     }
 
@@ -72,6 +91,8 @@ public class CreateReservationService {
     public void reject(UUID reservationId, String reason) {
         Reservation reservation=reservations.findById(reservationId)
                 .orElseThrow(()-> new IllegalArgumentException("Reserva no encontrada: " + reservationId));
+
+        ReservationStatus previousStatus=reservation.getStatus();
         reservation.setStatus(ReservationStatus.REJECTED);
         reservations.save(reservation);
         log.info("Reserva {} rejecida con mesa {}", reservation.getId(), reason);
@@ -81,6 +102,12 @@ public class CreateReservationService {
                 LocalDateTime.now()
         );
         kafkaTemplate.send("reservation-rejected", String.valueOf(reservation.getId()), event);
+        applicationEventPublisher.publishEvent(new ReservationStateChanged(
+                reservation.getId(),
+                previousStatus,
+                reservation.getStatus(),
+                LocalDateTime.now()
+        ));
     }
 
     private void resolve(Reservation reservation, List<Long> candidates) {

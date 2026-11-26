@@ -5,21 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b12ee5d-687a-4ada-9248-ec441db1de99" name="Changes" comment="ajustes">
-      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/events/package-info.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/tables/events/package-info.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/bistro/ModularityTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/history/ReservationHistoryListener.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/history/ReservationStateChanged.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/notifications/service/NotificationListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/notifications/service/NotificationListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/reservations/model/ReservationConfirmated.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/events/ReservationConfirmated.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/reservations/model/ReservationCreated.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/events/ReservationCreated.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/reservations/model/ReservationRejected.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/events/ReservationRejected.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/CreateReservationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/CreateReservationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/TableAssignedListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/TableAssignedListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/TableUnbavailableListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/TableUnbavailableListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/tables/model/TableAssigned.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/tables/events/TableAssigned.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/tables/model/TableUnavailable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/tables/events/TableUnavailable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/tables/service/ReservationCreatedListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/tables/service/ReservationCreatedListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/bistro/ModularityTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/bistro/ModularityTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,10 +19,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Record" />
-        <option value="Class" />
         <option value="module-info" />
         <option value="package-info" />
+        <option value="Record" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -48,61 +38,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2260235207918046E-28" />
-      <entry key="MS500" value="2.6163796838938024E-6" />
-      <entry key="S2" value="0.042851208109667145" />
-      <entry key="S5" value="0.41737600495262955" />
-      <entry key="S10" value="1.0565720888974408" />
-      <entry key="S30" value="2.092345607810981" />
-      <entry key="S60" value="2.5016566935468276" />
-      <entry key="M2" value="2.738512490860141" />
-      <entry key="M5" value="2.892282257400653" />
-      <entry key="M10" value="2.9475403016248163" />
-      <entry key="M15" value="3.0249576220180585" />
-      <entry key="M30" value="4.997246910723547" />
-      <entry key="H1" value="14.913240378620554" />
-      <entry key="H2" value="34.0309802794504" />
-      <entry key="H4" value="65.91061340719105" />
-      <entry key="D1" value="286.3083821411549" />
-      <entry key="W1" value="503.4375613338601" />
+      <entry key="MS100" value="4.2599884478867213E-16" />
+      <entry key="MS500" value="8.431051317069149E-4" />
+      <entry key="S2" value="0.17379514338551422" />
+      <entry key="S5" value="0.6500970540366604" />
+      <entry key="S10" value="1.3876993457463982" />
+      <entry key="S30" value="3.2148177324165745" />
+      <entry key="S60" value="4.964272260663669" />
+      <entry key="M2" value="8.293365985363497" />
+      <entry key="M5" value="16.700086803856323" />
+      <entry key="M10" value="25.176431368246647" />
+      <entry key="M15" value="29.90217985507208" />
+      <entry key="M30" value="37.15175732613776" />
+      <entry key="H1" value="47.92090704358399" />
+      <entry key="H2" value="67.3549453331598" />
+      <entry key="H4" value="100.06079812650437" />
+      <entry key="D1" value="323.2045122738603" />
+      <entry key="W1" value="544.9107246626504" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000000357" />
-      <entry key="MS500" value="1.0020445527436026" />
-      <entry key="S2" value="1.2187717866905856" />
-      <entry key="S5" value="1.6686521268833738" />
-      <entry key="S10" value="2.094701527726532" />
-      <entry key="S30" value="2.6139629915849536" />
-      <entry key="S60" value="2.7935199046745782" />
-      <entry key="M2" value="2.8931221012681956" />
-      <entry key="M5" value="2.956338251142051" />
-      <entry key="M10" value="2.978893538429296" />
-      <entry key="M15" value="3.011105586115238" />
-      <entry key="M30" value="3.7583881750373167" />
-      <entry key="H1" value="7.210770690595702" />
-      <entry key="H2" value="14.128969618127305" />
-      <entry key="H4" value="30.586443667494844" />
-      <entry key="D1" value="139.85953051004367" />
-      <entry key="W1" value="212.97343998952107" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.00000316799173" />
+      <entry key="S2" value="1.0422695131140394" />
+      <entry key="S5" value="1.3179171069710265" />
+      <entry key="S10" value="1.854671422704267" />
+      <entry key="S30" value="3.6745715054379167" />
+      <entry key="S60" value="5.33840524095701" />
+      <entry key="M2" value="7.7183132848695495" />
+      <entry key="M5" value="13.389296014233354" />
+      <entry key="M10" value="19.34873590431916" />
+      <entry key="M15" value="22.765064990441896" />
+      <entry key="M30" value="27.883444501198603" />
+      <entry key="H1" value="33.42292086628658" />
+      <entry key="H2" value="41.47020849535043" />
+      <entry key="H4" value="58.2058844930495" />
+      <entry key="D1" value="168.8359803070731" />
+      <entry key="W1" value="244.31981622386544" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.964099936778953E-14" />
-      <entry key="MS500" value="0.002130851388544259" />
-      <entry key="S2" value="0.30508287633664255" />
-      <entry key="S5" value="1.2468009349676792" />
-      <entry key="S10" value="2.4941682578723277" />
-      <entry key="S30" value="4.384965051380324" />
-      <entry key="S60" value="5.116264739115952" />
-      <entry key="M2" value="5.537067525402038" />
-      <entry key="M5" value="5.8094887912187305" />
-      <entry key="M10" value="5.906637999970096" />
-      <entry key="M15" value="6.022705342450492" />
-      <entry key="M30" value="8.747224799319346" />
-      <entry key="H1" value="22.115700846817727" />
-      <entry key="H2" value="48.15186253037295" />
-      <entry key="H4" value="96.48932201771443" />
-      <entry key="D1" value="426.16302357254193" />
-      <entry key="W1" value="716.4099515669615" />
+      <entry key="MS100" value="1.438998668565521E-13" />
+      <entry key="MS500" value="0.002776479457348808" />
+      <entry key="S2" value="0.32758890258262635" />
+      <entry key="S5" value="1.219891167528182" />
+      <entry key="S10" value="2.626162134779801" />
+      <entry key="S30" value="6.49056215589517" />
+      <entry key="S60" value="10.023897933535528" />
+      <entry key="M2" value="15.813857506016172" />
+      <entry key="M5" value="29.948553706022395" />
+      <entry key="M10" value="44.42083182496081" />
+      <entry key="M15" value="52.584520074711655" />
+      <entry key="M30" value="64.98375207336045" />
+      <entry key="H1" value="81.31218061771995" />
+      <entry key="H2" value="108.8048766757873" />
+      <entry key="H4" value="158.25268891137802" />
+      <entry key="D1" value="492.03448397612476" />
+      <entry key="W1" value="789.2293192452875" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,13 +111,14 @@
     "JUnit.CreateReservationHttpTest.reusesTheSameTableAtADifferentMinute.executor": "Run",
     "JUnit.GetReservationStatusHttpTest.executor": "Run",
     "JUnit.ModularityTests.executor": "Run",
+    "JUnit.ModularityTests.writesDocumentation.executor": "Run",
     "Maven.bistro [clean].executor": "Run",
     "Maven.bistro [compile].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/pedro/ws-udemy/bistro/bistro",
     "node.js.detected.package.eslint": "true",
@@ -141,10 +132,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="bistro.reservations" />
       <recent name="bistro" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.ModularityTests">
+  <component name="RunManager" selected="JUnit.ModularityTests.writesDocumentation">
     <configuration name="CreateReservationHttpTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="bistro" />
       <extension name="coverage">
@@ -209,7 +201,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="[engine:junit-jupiter]/[class:bistro.reservations.CreateReservationHttpTest]/[test-template:reusesTheSameTableAtADifferentMinute(java.lang.String)]/[test-template-invocation:#2]" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="ModularityTests.writesDocumentation" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="bistro" />
       <extension name="coverage">
         <pattern>
@@ -217,12 +209,10 @@
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="bistro.reservations" />
-      <option name="MAIN_CLASS_NAME" value="bistro.reservations.CreateReservationHttpTest" />
-      <option name="TEST_OBJECT" value="uniqueId" />
-      <uniqueIds>
-        <uniqueId value="[engine:junit-jupiter]/[class:bistro.reservations.CreateReservationHttpTest]/[test-template:reusesTheSameTableAtADifferentMinute(java.lang.String)]/[test-template-invocation:#2]" />
-      </uniqueIds>
+      <option name="PACKAGE_NAME" value="bistro" />
+      <option name="MAIN_CLASS_NAME" value="bistro.ModularityTests" />
+      <option name="METHOD_NAME" value="writesDocumentation" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -245,11 +235,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.ModularityTests.writesDocumentation" />
         <item itemvalue="JUnit.ModularityTests" />
         <item itemvalue="JUnit.GetReservationStatusHttpTest" />
         <item itemvalue="JUnit.CreateReservationHttpTest" />
         <item itemvalue="JUnit.CreateReservationHttpTest.reusesTheSameTableAtADifferentMinute" />
-        <item itemvalue="JUnit.[engine:junit-jupiter]/[class:bistro.reservations.CreateReservationHttpTest]/[test-template:reusesTheSameTableAtADifferentMinute(java.lang.String)]/[test-template-invocation:#2]" />
       </list>
     </recent_temporary>
   </component>
