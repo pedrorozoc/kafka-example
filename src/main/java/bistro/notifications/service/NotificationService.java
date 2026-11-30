@@ -42,7 +42,19 @@ public class NotificationService {
 
         }
 
-        log.info("Aviso de Confirmación enviado a {} (reserva{})", to, reservationCode);
+        //log.info("Aviso de Confirmación enviado a {} (reserva{})", to, reservationCode);
+    }
+
+    public void notifyCancelled(String to, UUID reservationId){
+
+        SimpleMailMessage msg= new SimpleMailMessage();
+        msg.setTo(to);
+        msg.setSubject("Tu reserva "+ reservationId + " fue cancelada");
+        msg.setText("Tu reserva "+ reservationId + " fue cancelada. Te esperamos en otra ocasión.");
+
+        mailSender.send(msg);
+        log.info("Aviso de Cancelación enviado a {} (reserva{})", to, reservationId);
+
     }
 
     public void notifyRejected(String to, UUID reservatiionCode, String reason){

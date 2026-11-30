@@ -3,5 +3,6 @@ package bistro.reservations.model;
 public enum ReservationStatus {
     PENDING,
     CONFIRMED,
-    REJECTED
+    REJECTED,
+    CANCELLED
 }

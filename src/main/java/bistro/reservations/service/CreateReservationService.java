@@ -1,5 +1,6 @@
 package bistro.reservations.service;
 
+import bistro.reservations.events.ReservationCancelled;
 import bistro.reservations.events.ReservationConfirmated;
 import bistro.reservations.events.ReservationCreated;
 import bistro.reservations.events.ReservationRejected;
@@ -126,12 +127,31 @@ null,
         ));
     }
 
-    private void resolve(Reservation reservation, List<Long> candidates) {
-        // La segunda sentencia ve las confirmaciones realizadas durante la espera por los bloqueos.
-        var occupied = reservations.findOccupiedTableIds(candidates, reservation.getReservationTime());
-        candidates.stream()
-                .filter(id -> !occupied.contains(id))
-                .findFirst()
-                .ifPresentOrElse(reservation::confirm, reservation::reject);
+    @Transactional
+    public void cancel(UUID reservationId) {
+        Reservation reservation=reservations.findById(reservationId)
+                .orElseThrow(()-> new IllegalArgumentException("Reserva no encontrada: " + reservationId));
+
+        ReservationStatus previousStatus=reservation.getStatus();
+
+        if( previousStatus==ReservationStatus.REJECTED ||previousStatus==ReservationStatus.CANCELLED){
+            throw new IllegalStateException("No se puede cancelar una reserva que ya está en estado "+ previousStatus);
+        }
+
+        reservation.setStatus(ReservationStatus.CANCELLED);
+        reservations.save(reservation);
+        log.info("Reserva {} cancelada", reservation.getId());
+        ReservationCancelled reservationCancelled   =new ReservationCancelled(
+                reservation.getId(),
+                reservation.getCustomerEmail(),
+                LocalDateTime.now()
+        );
+        kafkaTemplate.send("reservation-cancelled", String.valueOf(reservation.getId()), reservationCancelled);
+        applicationEventPublisher.publishEvent(new ReservationStateChanged(
+                reservation.getId(),
+                previousStatus,
+                reservation.getStatus(),
+                LocalDateTime.now()
+        ));
     }
 }

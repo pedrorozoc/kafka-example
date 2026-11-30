@@ -63,4 +63,12 @@ public class KafkaTopicConfig {
                 .build();
     }
 
+    @Bean
+    public NewTopic reservationCancelledTopic() {
+        return TopicBuilder.name("reservation-cancelled")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
 }

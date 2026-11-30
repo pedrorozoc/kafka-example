@@ -1,5 +1,6 @@
 package bistro.notifications.service;
 
+import bistro.reservations.events.ReservationCancelled;
 import bistro.reservations.events.ReservationConfirmated;
 import bistro.reservations.events.ReservationRejected;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-@KafkaListener (topics = {"reservation-confirmed","reservation-rejected"}, groupId = "notifications")
+@KafkaListener (topics = {"reservation-confirmed","reservation-rejected", "reservation-cancelled"}, groupId = "notifications")
 public class NotificationListener {
 
     private final NotificationService notificationService;
@@ -23,5 +24,10 @@ public class NotificationListener {
     @KafkaHandler
     public void onRejected(ReservationRejected event){
         notificationService.notifyRejected(event.customerEmail(),event.reservationId(),event.reason());
+    }
+
+    @KafkaHandler
+    public void onCancelled(ReservationCancelled event){
+        notificationService.notifyCancelled(event.customerEmail(),event.reservationId());
     }
 }

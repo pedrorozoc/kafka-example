@@ -3,12 +3,10 @@ package bistro.reservations.controller;
 import bistro.reservations.service.CreateReservationService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.UUID;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
@@ -29,5 +27,11 @@ public class CreateReservationController {
                 request.reservationTime(), request.partySize());
         var location = URI.create("/api/v1/reservations/" + reservation.getReservationCode());
         return ResponseEntity.created(location).body(mapper.toResponse(reservation));
+    }
+
+    @PostMapping("/{reservationId}/cancel")
+    public ResponseEntity<Void> cancel(@PathVariable("reservationId") String reservationId) {
+        service.cancel(UUID.fromString(reservationId));
+        return ResponseEntity.noContent().build();
     }
 }
