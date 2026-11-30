@@ -5,6 +5,9 @@ import bistro.reservations.events.ReservationCreated;
 import bistro.reservations.events.ReservationRejected;
 import bistro.reservations.history.ReservationStateChanged;
 import bistro.reservations.model.*;
+import bistro.reservations.outbox.OutboxMessage;
+import bistro.reservations.outbox.OutboxRepository;
+import bistro.reservations.outbox.OutboxStatus;
 import bistro.reservations.repository.ReservationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +16,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -28,6 +32,8 @@ public class CreateReservationService {
     private final KafkaTemplate<String, Object>  kafkaTemplate;
     private final ApplicationEventPublisher publisher;
     private final ApplicationEventPublisher applicationEventPublisher;
+    private final JsonMapper jsonMapper;
+    private final OutboxRepository  outboxRepository;
 
     @Transactional
     public void confirm(UUID reservationId, Long tableId, String tableNumber) {
@@ -76,7 +82,17 @@ public class CreateReservationService {
                 LocalDateTime.now()
         );
         //Enviar el evento al tópico y con el key que corresponde
-        kafkaTemplate.send("reservation-created",String.valueOf(saved.getId()),event);
+        // comentamos el envío a kafka porque se implementará el patrón
+        //outbox que escribirá el mensaje en la bandeja de salida (Outbox)
+        //kafkaTemplate.send("reservation-created",String.valueOf(saved.getId()),event);
+        String payload = jsonMapper.writeValueAsString(event);
+        OutboxMessage outboxMessage = OutboxMessage.builder()
+                .topic("reservation-created")
+                .messageKey(String.valueOf(saved.getId()))
+                .payload(payload)
+                .status(OutboxStatus.PENDING)
+        .build();
+        outboxRepository.save(outboxMessage);
 
         applicationEventPublisher.publishEvent(new ReservationStateChanged(
             saved.getId(),

@@ -3,7 +3,7 @@ spring:
     name: bistro
 
   profiles:
-    active: test
+    active: dev
 
   mvc:
     problemdetails:

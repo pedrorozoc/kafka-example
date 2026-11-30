@@ -5,16 +5,37 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b12ee5d-687a-4ada-9248-ec441db1de99" name="Changes" comment="ajustes">
-      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/history/ReservationHistoryListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/history/ReservationStateChanged.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/outbox/OutboxMessage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/outbox/OutboxRelay.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/outbox/OutboxRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/outbox/OutboxStatus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/shared/config/KafkaErrorHandlingConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/shared/reprocessing/DltReprocessingController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/shared/reprocessing/DltReprocessingService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/shared/reprocessing/DltReprocessor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/tables/idempotency/ProcessedEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/bistro/tables/idempotency/ProcessedEventrepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V6__create_outbox_table.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V7__create_processed_events.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/BistroApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/BistroApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/notifications/controller/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/notifications/service/NotificationListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/notifications/service/NotificationListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/notifications/service/NotificationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/notifications/service/NotificationService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/CreateReservationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/reservations/service/CreateReservationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/bistro/ModularityTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/bistro/ModularityTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/shared/config/KafkaTopicConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/shared/config/KafkaTopicConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/bistro/tables/service/ReservationCreatedListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/bistro/tables/service/ReservationCreatedListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_/home/pedro/ws-udemy/bistro/bistro" value="3Mo6BHzpcf9P7VPmqaum6Q3OTUU" />
+    </persistenceIdMap>
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -22,6 +43,8 @@
         <option value="module-info" />
         <option value="package-info" />
         <option value="Record" />
+        <option value="Enum" />
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -38,61 +61,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.2599884478867213E-16" />
-      <entry key="MS500" value="8.431051317069149E-4" />
-      <entry key="S2" value="0.17379514338551422" />
-      <entry key="S5" value="0.6500970540366604" />
-      <entry key="S10" value="1.3876993457463982" />
-      <entry key="S30" value="3.2148177324165745" />
-      <entry key="S60" value="4.964272260663669" />
-      <entry key="M2" value="8.293365985363497" />
-      <entry key="M5" value="16.700086803856323" />
-      <entry key="M10" value="25.176431368246647" />
-      <entry key="M15" value="29.90217985507208" />
-      <entry key="M30" value="37.15175732613776" />
-      <entry key="H1" value="47.92090704358399" />
-      <entry key="H2" value="67.3549453331598" />
-      <entry key="H4" value="100.06079812650437" />
-      <entry key="D1" value="323.2045122738603" />
-      <entry key="W1" value="544.9107246626504" />
+      <entry key="MS100" value="1.0539803980593627E-169" />
+      <entry key="MS500" value="1.6016459016743664E-34" />
+      <entry key="S2" value="3.557473471026052E-9" />
+      <entry key="S5" value="4.181108904830862E-4" />
+      <entry key="S10" value="0.022226313793648263" />
+      <entry key="S30" value="0.8545547495280963" />
+      <entry key="S60" value="3.3447362317550864" />
+      <entry key="M2" value="7.339659474473582" />
+      <entry key="M5" value="12.578490982979279" />
+      <entry key="M10" value="18.505974267484568" />
+      <entry key="M15" value="26.22414303055552" />
+      <entry key="M30" value="51.07200075775862" />
+      <entry key="H1" value="87.49435367991993" />
+      <entry key="H2" value="127.56320729436842" />
+      <entry key="H4" value="172.888355980395" />
+      <entry key="D1" value="442.8533334075243" />
+      <entry key="W1" value="771.0305774446515" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.00000316799173" />
-      <entry key="S2" value="1.0422695131140394" />
-      <entry key="S5" value="1.3179171069710265" />
-      <entry key="S10" value="1.854671422704267" />
-      <entry key="S30" value="3.6745715054379167" />
-      <entry key="S60" value="5.33840524095701" />
-      <entry key="M2" value="7.7183132848695495" />
-      <entry key="M5" value="13.389296014233354" />
-      <entry key="M10" value="19.34873590431916" />
-      <entry key="M15" value="22.765064990441896" />
-      <entry key="M30" value="27.883444501198603" />
-      <entry key="H1" value="33.42292086628658" />
-      <entry key="H2" value="41.47020849535043" />
-      <entry key="H4" value="58.2058844930495" />
-      <entry key="D1" value="168.8359803070731" />
-      <entry key="W1" value="244.31981622386544" />
+      <entry key="MS100" value="1.0000000337625707" />
+      <entry key="MS500" value="1.0320396011840185" />
+      <entry key="S2" value="1.4230793067437388" />
+      <entry key="S5" value="1.709469756629949" />
+      <entry key="S10" value="1.870661031963384" />
+      <entry key="S30" value="2.61781200472506" />
+      <entry key="S60" value="4.005598151771729" />
+      <entry key="M2" value="6.345344247018118" />
+      <entry key="M5" value="9.81307455261778" />
+      <entry key="M10" value="12.972567446577644" />
+      <entry key="M15" value="16.445948376619466" />
+      <entry key="M30" value="27.732616510625622" />
+      <entry key="H1" value="45.5488745388965" />
+      <entry key="H2" value="67.39988505924633" />
+      <entry key="H4" value="95.78500573847731" />
+      <entry key="D1" value="251.49461585793313" />
+      <entry key="W1" value="390.5564582456286" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.438998668565521E-13" />
-      <entry key="MS500" value="0.002776479457348808" />
-      <entry key="S2" value="0.32758890258262635" />
-      <entry key="S5" value="1.219891167528182" />
-      <entry key="S10" value="2.626162134779801" />
-      <entry key="S30" value="6.49056215589517" />
-      <entry key="S60" value="10.023897933535528" />
-      <entry key="M2" value="15.813857506016172" />
-      <entry key="M5" value="29.948553706022395" />
-      <entry key="M10" value="44.42083182496081" />
-      <entry key="M15" value="52.584520074711655" />
-      <entry key="M30" value="64.98375207336045" />
-      <entry key="H1" value="81.31218061771995" />
-      <entry key="H2" value="108.8048766757873" />
-      <entry key="H4" value="158.25268891137802" />
-      <entry key="D1" value="492.03448397612476" />
-      <entry key="W1" value="789.2293192452875" />
+      <entry key="MS100" value="5.254559000596817E-7" />
+      <entry key="MS500" value="0.06314867416733885" />
+      <entry key="S2" value="0.7812825541188612" />
+      <entry key="S5" value="1.3641948785401266" />
+      <entry key="S10" value="1.6957342401769708" />
+      <entry key="S30" value="3.3488586891931456" />
+      <entry key="S60" value="7.197308389823958" />
+      <entry key="M2" value="13.510434344504995" />
+      <entry key="M5" value="22.25977783699711" />
+      <entry key="M10" value="31.386886532447576" />
+      <entry key="M15" value="42.59220737309924" />
+      <entry key="M30" value="78.7405918337184" />
+      <entry key="H1" value="132.9926387098997" />
+      <entry key="H2" value="194.92703692289743" />
+      <entry key="H4" value="268.6488184822722" />
+      <entry key="D1" value="694.3383390114136" />
+      <entry key="W1" value="1161.584977100351" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -100,36 +123,55 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3MKi0WVLt0lQuWudpOXvRfScBBc" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="ensembleEnabled" value="true" />
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="ensemble" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JUnit.CreateReservationHttpTest.executor": "Run",
-    "JUnit.CreateReservationHttpTest.reusesTheSameTableAtADifferentMinute.[2] nextStart = \"2030-06-13T19:00\".executor": "Run",
-    "JUnit.CreateReservationHttpTest.reusesTheSameTableAtADifferentMinute.executor": "Run",
-    "JUnit.GetReservationStatusHttpTest.executor": "Run",
-    "JUnit.ModularityTests.executor": "Run",
-    "JUnit.ModularityTests.writesDocumentation.executor": "Run",
-    "Maven.bistro [clean].executor": "Run",
-    "Maven.bistro [compile].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/pedro/ws-udemy/bistro/bistro",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JUnit.CreateReservationHttpTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CreateReservationHttpTest.reusesTheSameTableAtADifferentMinute.[2] nextStart = \&quot;2030-06-13T19:00\&quot;.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CreateReservationHttpTest.reusesTheSameTableAtADifferentMinute.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.GetReservationStatusHttpTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ModularityTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ModularityTests.writesDocumentation.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.bistro [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.bistro [compile].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/pedro/ws-udemy/bistro/bistro&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="bistro.reservations" />

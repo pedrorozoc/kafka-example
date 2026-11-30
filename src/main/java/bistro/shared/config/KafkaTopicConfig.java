@@ -55,4 +55,12 @@ public class KafkaTopicConfig {
                 .build();
     }
 
+    @Bean
+    public NewTopic reservationConfirmedDltTopic() {
+        return TopicBuilder.name("reservation-confirmed-dlt")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
 }
