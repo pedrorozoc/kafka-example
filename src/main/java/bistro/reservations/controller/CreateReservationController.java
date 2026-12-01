@@ -25,8 +25,8 @@ public class CreateReservationController {
     public ResponseEntity<CreatedReservationResponse> create(@Valid @RequestBody CreateReservationRequest request) {
         var reservation = service.create(request.customerName(), request.customerEmail(),
                 request.reservationTime(), request.partySize());
-        var location = URI.create("/api/v1/reservations/" + reservation.getReservationCode());
-        return ResponseEntity.created(location).body(mapper.toResponse(reservation));
+        var location = URI.create("/api/v1/reservations/" + reservation.reservationCode());
+        return ResponseEntity.created(location).body(reservation);
     }
 
     @PostMapping("/{reservationId}/cancel")

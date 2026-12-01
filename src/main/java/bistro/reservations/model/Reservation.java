@@ -1,5 +1,6 @@
 package bistro.reservations.model;
 
+import bistro.reservations.eventstore.ReservationEvent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,94 +11,51 @@ import jakarta.persistence.PostPersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import lombok.Data;
+import lombok.Getter;
 import org.springframework.data.domain.Persistable;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
-@Entity
-@Table(name = "reservation")
-@Data
-public class Reservation implements Persistable<UUID> {
-    @Id
-    @Column(updatable = false)
+@Getter
+public class Reservation{
+
     private UUID reservationCode;
-
-    @Column(nullable = false, columnDefinition = "text")
     private String customerName;
-
-    @Column(nullable = false, columnDefinition = "text")
     private String customerEmail;
-
-    @Column(nullable = false)
     private LocalDateTime reservationTime;
-
-    @Column(nullable = false)
     private Integer partySize;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "text")
     private ReservationStatus status;
-
     private Long assignedTableId;
+    private String tableNumber;
 
-    @Transient
-    private boolean newReservation = true;
-
-    protected Reservation() {
-    }
-
-    public Reservation(String customerName, String customerEmail, LocalDateTime reservationTime, Integer partySize) {
-        this.reservationCode = UUID.randomUUID();
-        this.customerName = customerName;
-        this.customerEmail = customerEmail;
-        this.reservationTime = reservationTime;
-        this.partySize = partySize;
-        this.status = ReservationStatus.PENDING;
-    }
-
-    public void confirm(long tableId) {
-        requirePending();
-        assignedTableId = tableId;
-        status = ReservationStatus.CONFIRMED;
-    }
-
-    public void reject() {
-        requirePending();
-        status = ReservationStatus.REJECTED;
-    }
-
-    private void requirePending() {
-        if (status != ReservationStatus.PENDING) {
-            throw new IllegalStateException("La reserva ya tiene una decisión definitiva.");
+    private void apply(ReservationEvent event){
+        switch (event){
+            case ReservationEvent.Created e -> {
+                this.reservationCode = e.reservationId();
+                this.customerName = e.customerName();
+                this.customerEmail = e.customerEmail();
+                this.reservationTime = e.reservationTime();
+                this.partySize = e.partySize();
+                this.status = ReservationStatus.PENDING;
+            }
+            case ReservationEvent.Confirmed e -> {
+                this.assignedTableId = e.tableId();
+                this.tableNumber = e.tableNumber();
+                this.status = ReservationStatus.CONFIRMED;
+            }
+            case ReservationEvent.Rejected e -> {
+                this.status = ReservationStatus.REJECTED;
+            }
+            case ReservationEvent.Cancelled e -> {
+                this.status = ReservationStatus.CANCELLED;
+            }
         }
     }
-
-    public LocalDateTime getReservationTime() {
-        return reservationTime;
-    }
-
-    public UUID getReservationCode() {
-        return reservationCode;
-    }
-
-    @Override
-    public UUID getId() {
-        return reservationCode;
-    }
-
-    @Override
-    public boolean isNew() {
-        return newReservation;
-    }
-
-    @PostLoad
-    @PostPersist
-    private void markPersisted() {
-        newReservation = false;
-    }
-
-    public ReservationStatus getStatus() {
-        return status;
+    public static Reservation rebuild(List<ReservationEvent> events){
+        Reservation reservation = new Reservation();
+        events.forEach(reservation::apply);
+        return reservation;
     }
 }

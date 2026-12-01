@@ -1,7 +1,7 @@
 package bistro.reservations;
 
 public class ReservationNotFoundException extends RuntimeException {
-    public ReservationNotFoundException() {
-        super("No existe una reserva con ese código.");
+    public ReservationNotFoundException( String reservationCode ) {
+        super("No existe una reserva con ese código: " + reservationCode);
     }
 }

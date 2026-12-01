@@ -63,6 +63,7 @@ spring:
     host: localhost
     port: 1025
 
+
 server:
   port: 8080
 
