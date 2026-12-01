@@ -1,9 +1,6 @@
 package bistro.reservations.service;
 
-import bistro.reservations.events.ReservationCancelled;
-import bistro.reservations.events.ReservationConfirmated;
-import bistro.reservations.events.ReservationCreated;
-import bistro.reservations.events.ReservationRejected;
+import bistro.reservations.events.*;
 import bistro.reservations.history.ReservationStateChanged;
 import bistro.reservations.model.*;
 import bistro.reservations.outbox.OutboxMessage;
@@ -50,14 +47,20 @@ public class CreateReservationService {
 
         log.info("Reserva {} confirmada con mesa {}", reservation.getId(),tableNumber);
 
-        ReservationConfirmated confirmated=new ReservationConfirmated(
-                reservationId,reservation.getCustomerEmail()
-                ,reservation.getCustomerName()
-                ,tableNumber,reservation.getReservationTime()
-                ,LocalDateTime.now()
+
+
+
+
+        ReservationConfirmatedV2 confirmatedV2 = new ReservationConfirmatedV2(
+                reservation.getId(),
+                reservation.getCustomerEmail(),
+                reservation.getCustomerName(),
+                tableNumber,
+                reservation.getReservationTime(),
+                LocalDateTime.now()
         );
 
-        kafkaTemplate.send("reservation-confirmed", String.valueOf(reservation.getId()), confirmated);
+        kafkaTemplate.send("reservation-confirmed-v2", String.valueOf(reservation.getId()), confirmatedV2);
 
         applicationEventPublisher.publishEvent(new ReservationStateChanged(
                 reservation.getId(),

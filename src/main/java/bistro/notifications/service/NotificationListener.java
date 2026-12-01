@@ -1,7 +1,7 @@
 package bistro.notifications.service;
 
 import bistro.reservations.events.ReservationCancelled;
-import bistro.reservations.events.ReservationConfirmated;
+import bistro.reservations.events.ReservationConfirmatedV2;
 import bistro.reservations.events.ReservationRejected;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.annotation.KafkaHandler;
@@ -10,15 +10,16 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-@KafkaListener (topics = {"reservation-confirmed","reservation-rejected", "reservation-cancelled"}, groupId = "notifications")
+@KafkaListener (topics = {"reservation-confirmed-v2","reservation-rejected", "reservation-cancelled"}, groupId = "notifications")
 public class NotificationListener {
 
     private final NotificationService notificationService;
 
     @KafkaHandler
-    public void onConfirmed(ReservationConfirmated event){
+    public void onConfirmed(ReservationConfirmatedV2 event){
         //throw new RuntimeException("Fallo simulado al procesar la confirmación");
-        notificationService.notifyConfirmed(event.customerEmail(),event.reservationId(),event.customerName(),event.tableNumber());
+        notificationService.notifyConfirmed(event.customerEmail(),event.reservationId(),
+                event.customerName(),event.assignedTable());
     }
 
     @KafkaHandler

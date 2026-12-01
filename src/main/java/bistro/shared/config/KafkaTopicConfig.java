@@ -24,7 +24,7 @@ public class KafkaTopicConfig {
     }
 
     @Bean
-    public NewTopic reservationConfirmedTopic() {
+    public NewTopic tableConfirmedTopic() {
         return TopicBuilder.name("table-confirmed")
                 .partitions(3)
                 .replicas(1)
@@ -40,8 +40,16 @@ public class KafkaTopicConfig {
     }
 
     @Bean
-    public NewTopic reservationConfirmed() {
+    public NewTopic reservationConfirmedTopic() {
         return TopicBuilder.name("reservation-confirmed")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
+    @Bean
+    public NewTopic reservationConfirmedV2Topic() {
+        return TopicBuilder.name("reservation-confirmed-v2")
                 .partitions(3)
                 .replicas(1)
                 .build();
