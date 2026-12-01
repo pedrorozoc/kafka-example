@@ -21,12 +21,12 @@ public class NotificationService {
     private final JavaMailSender mailSender;
     private static final String REJECTED_ADDRESS="rechazado@bistro.test";
 
-    public void notifyConfirmed(String to, UUID reservationCode, String tableNumber){
-
+    public void notifyConfirmed(String to, UUID reservationCode, String customerName, String tableNumber){
+        String saludo=customerName!=null? "Hola "+customerName+",\n\n":"Hola,\n\n";
         SimpleMailMessage msg= new SimpleMailMessage();
         msg.setTo(to);
         msg.setSubject("Tu reserva " + reservationCode +" está confirmada");
-        msg.setText("Te asignamos la mesa "+tableNumber +". Te esperamos!. ");
+        msg.setText(saludo + "Te asignamos la mesa "+tableNumber +". Te esperamos!. ");
 
         try{
             sendEmail(msg);

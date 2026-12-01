@@ -52,6 +52,7 @@ public class CreateReservationService {
 
         ReservationConfirmated confirmated=new ReservationConfirmated(
                 reservationId,reservation.getCustomerEmail()
+                ,reservation.getCustomerName()
                 ,tableNumber,reservation.getReservationTime()
                 ,LocalDateTime.now()
         );
